@@ -3,7 +3,17 @@ export interface LoginData {
   password: string;
 }
 
-export const loginData: LoginData = {
-  username: process.env.USERNAME ?? '',
-  password: process.env.PASSWORD ?? '',
-};
+function getRequiredEnvironmentVariable(name: string): string {
+  const value = process.env[name]?.trim();
+  if (!value) {
+    throw new Error(`${name} must be set before running the test`);
+  }
+  return value;
+}
+
+export function getLoginData(): LoginData {
+  return {
+    username: getRequiredEnvironmentVariable('USERNAME'),
+    password: getRequiredEnvironmentVariable('PASSWORD'),
+  };
+}

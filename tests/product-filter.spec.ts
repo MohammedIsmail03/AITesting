@@ -1,11 +1,12 @@
 import { test, expect } from '../fixtures/baseFixture';
-import { loginData } from '../test-data/productTestData';
+import { getLoginData } from '../test-data/productTestData';
 import { requireEnvironmentVariable } from '../utils/testUtils';
 
 test('logs in and lands on the Home page', async ({ loginPage, productPage, page }) => {
   requireEnvironmentVariable('BASE_URL');
   requireEnvironmentVariable('USERNAME');
   requireEnvironmentVariable('PASSWORD');
+  const loginData = getLoginData();
 
   await loginPage.open();
   await loginPage.login(loginData.username, loginData.password);
